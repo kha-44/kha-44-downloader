@@ -5,6 +5,7 @@ Backend: Flask + yt-dlp. Public content only: no DRM or login-wall bypass.
 Only download content you have the right to download.
 """
 
+import base64
 import ipaddress
 import os
 import re
@@ -58,6 +59,31 @@ def validate_url(url):
     return None
 
 
+_COOKIEFILE = None
+
+
+def cookiefile():
+    """Optional YouTube cookies supplied by the site owner via the
+    YOUTUBE_COOKIES_B64 environment variable (base64 of a Netscape
+    cookies.txt). YouTube often refuses datacenter IPs without a signed-in
+    session; cookies from a dedicated throwaway account can clear that.
+    Never commit cookies to the repository."""
+    global _COOKIEFILE
+    if _COOKIEFILE is None:
+        encoded = os.environ.get("YOUTUBE_COOKIES_B64", "").strip()
+        if encoded:
+            try:
+                path = os.path.join(tempfile.gettempdir(), "kha44-cookies.txt")
+                with open(path, "wb") as fh:
+                    fh.write(base64.b64decode(encoded))
+                _COOKIEFILE = path
+            except Exception:
+                _COOKIEFILE = ""
+        else:
+            _COOKIEFILE = ""
+    return _COOKIEFILE or None
+
+
 def ydl_opts(**extra):
     opts = {
         "quiet": True,
@@ -66,6 +92,9 @@ def ydl_opts(**extra):
         "socket_timeout": 30,
         "retries": 2,
     }
+    cookies = cookiefile()
+    if cookies:
+        opts["cookiefile"] = cookies
     opts.update(extra)
     return opts
 
@@ -164,6 +193,19 @@ def collect_formats(info):
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/api/health")
+def api_health():
+    import yt_dlp
+
+    return jsonify(
+        ok=True,
+        yt_dlp=yt_dlp.version.__version__,
+        deno=bool(shutil.which("deno")),
+        ffmpeg=bool(shutil.which("ffmpeg")),
+        youtube_cookies=bool(cookiefile()),
+    )
 
 
 @app.route("/api/info", methods=["POST"])
