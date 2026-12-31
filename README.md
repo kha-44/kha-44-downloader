@@ -23,6 +23,15 @@ python app.py
 
 لتغيير المنفذ: `PORT=8080 python app.py`
 
+## النشر على استضافة مجانية (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/kha-44/kha-44-downloader)
+
+اضغط الزر، وسجّل الدخول في Render بحساب GitHub، ثم اضغط **Apply** —
+سيُبنى الموقع من `Dockerfile` ويعمل على الخطة المجانية برابط
+`onrender.com`. الخطة المجانية تنام بعد فترة خمول، فأول زيارة بعد النوم
+قد تأخذ نحو دقيقة.
+
 ## التقنية
 
 - الخادم: Python + Flask
