@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kha-44 Downloader — تحميل المقاطع</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>kha-44 Downloader</h1>
+    <p class="sub">الصق رابط مقطع عام من أي منصة، اختر الجودة، وحمّله على جهازك.</p>
+
+    <form id="fetch-form">
+      <input id="url" type="url" inputmode="url" dir="ltr" required
+             placeholder="https://www.youtube.com/watch?v=…"
+             aria-label="رابط المقطع">
+      <button id="fetch-btn" type="submit">جلب المقطع</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" hidden>
+      <div class="meta">
+        <img id="thumb" alt="" hidden>
+        <div>
+          <h2 id="title"></h2>
+          <p id="details" class="details"></p>
+        </div>
+      </div>
+      <h3>اختر الجودة للتحميل</h3>
+      <div id="formats" class="formats"></div>
+    </section>
+
+    <footer>
+      <p>يعمل مع المقاطع العامة فقط؛ المحتوى الخاص أو المحمي بتسجيل الدخول أو
+         بحماية DRM غير مدعوم. حمّل فقط المحتوى الذي لك حق تحميله،
+         واحترم شروط استخدام المنصة وحقوق النشر.</p>
+    </footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
