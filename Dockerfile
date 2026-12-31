@@ -5,6 +5,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
+# Deno is the JavaScript runtime yt-dlp needs to solve YouTube's player
+# challenges; without it YouTube extraction fails on servers.
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 WORKDIR /app
 
 COPY requirements.txt .

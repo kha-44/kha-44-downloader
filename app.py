@@ -70,6 +70,25 @@ def ydl_opts(**extra):
     return opts
 
 
+def extract(url, download, **extra):
+    """Extract (and optionally download), retrying YouTube with alternative
+    player clients if the default client is refused — common on hosting
+    providers, whose IPs YouTube challenges more aggressively."""
+    attempts = [
+        {},
+        {"extractor_args": {"youtube": {"player_client": ["android_vr"]}}},
+        {"extractor_args": {"youtube": {"player_client": ["tv_simply", "mweb"]}}},
+    ]
+    last_error = None
+    for attempt in attempts:
+        try:
+            with YoutubeDL(ydl_opts(**extra, **attempt)) as ydl:
+                return ydl.extract_info(url, download=download)
+        except Exception as exc:  # noqa: BLE001 - retry with next client
+            last_error = exc
+    raise last_error
+
+
 def human_size(num):
     if not num:
         return None
@@ -155,8 +174,7 @@ def api_info():
     if error:
         return jsonify(error=error), 400
     try:
-        with YoutubeDL(ydl_opts(skip_download=True)) as ydl:
-            info = ydl.extract_info(url, download=False)
+        info = extract(url, download=False, skip_download=True)
     except DownloadError:
         return jsonify(error=ERROR_PRIVATE), 422
     except Exception:
@@ -194,14 +212,14 @@ def api_download():
     selector = f"{format_id}+bestaudio/best" if merge_audio else format_id
     tmpdir = tempfile.mkdtemp(prefix="kha44-")
     try:
-        opts = ydl_opts(
+        info = extract(
+            url,
+            download=True,
             format=selector,
             outtmpl=os.path.join(tmpdir, "%(title).80s.%(ext)s"),
             merge_output_format="mp4",
             restrictfilenames=False,
         )
-        with YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(url, download=True)
         if info.get("_type") == "playlist":
             info = next(e for e in info["entries"] if e)
         downloads = info.get("requested_downloads") or []
