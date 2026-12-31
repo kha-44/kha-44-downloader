@@ -7,13 +7,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main class="card">
-    <h1>kha-44 Downloader</h1>
-    <p class="sub">الصق رابط مقطع عام من أي منصة، اختر الجودة، وحمّله على جهازك.</p>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/>
+        </svg>
+      </div>
+      <h1 dir="ltr">kha-44 Downloader</h1>
+      <p class="sub">الصق رابط مقطع عام من أي منصة، اختر الجودة، وحمّله على جهازك.</p>
+    </div>
+  </header>
 
+  <main class="sheet">
     <form id="fetch-form">
       <input id="url" type="url" inputmode="url" dir="ltr" required
-             placeholder="https://www.youtube.com/watch?v=…"
+             placeholder="https://www.tiktok.com/@…/video/…"
              aria-label="رابط المقطع">
       <button id="fetch-btn" type="submit">جلب المقطع</button>
     </form>
@@ -32,6 +42,51 @@
       <h3>اختر الجودة للتحميل</h3>
       <div id="formats" class="formats"></div>
     </section>
+
+    <h3 class="platforms-title">المنصات المدعومة</h3>
+    <div class="platforms">
+      <div class="tile">
+        <span class="tile-icon t-red">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span>يوتيوب</span>
+      </div>
+      <div class="tile">
+        <span class="tile-icon t-cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+        </span>
+        <span>تيك توك</span>
+      </div>
+      <div class="tile">
+        <span class="tile-icon t-pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>إنستغرام</span>
+      </div>
+      <div class="tile">
+        <span class="tile-icon t-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg>
+        </span>
+        <span>إكس</span>
+      </div>
+      <div class="tile">
+        <span class="tile-icon t-blue">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 21v-7h2.6l.4-3h-3V9.1c0-.9.3-1.5 1.6-1.5h1.5V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H9v3h2.5v7z"/></svg>
+        </span>
+        <span>فيسبوك</span>
+      </div>
+      <div class="tile">
+        <span class="tile-icon t-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+        </span>
+        <span>رابط مباشر</span>
+      </div>
+    </div>
 
     <footer>
       <p>يعمل مع المقاطع العامة فقط؛ المحتوى الخاص أو المحمي بتسجيل الدخول أو
