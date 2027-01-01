@@ -7,26 +7,51 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-             stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/>
-        </svg>
-      </div>
-      <h1 dir="ltr">kha-44 Downloader</h1>
-      <p class="sub">الصق رابط مقطع عام من أي منصة، اختر الجودة، وحمّله على جهازك.</p>
+  <main class="page">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m2.5 9 4-4M8.5 9l4-4M14.5 9l4-4"/>
+      </svg>
+      <span>تحميل المقاطع</span>
     </div>
-  </header>
 
-  <main class="sheet">
-    <form id="fetch-form">
-      <input id="url" type="url" inputmode="url" dir="ltr" required
-             placeholder="https://www.tiktok.com/@…/video/…"
-             aria-label="رابط المقطع">
-      <button id="fetch-btn" type="submit">جلب المقطع</button>
-    </form>
+    <h1>الصق الرابط...<br>وحمّل المقطع على جهازك</h1>
+    <p class="sub">من تيك توك وإنستغرام وإكس وفيسبوك، بجودات متعددة وبدون علامة مائية في تيك توك.</p>
+
+    <div class="fetch-card">
+      <form id="fetch-form">
+        <input id="url" type="url" inputmode="url" dir="ltr" required
+               placeholder="https://..."
+               aria-label="رابط المقطع">
+        <div class="fetch-actions">
+          <button id="fetch-btn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/>
+            </svg>
+            جلب المقطع
+          </button>
+          <button id="paste-btn" type="button" class="paste-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2.5" width="8" height="4" rx="1.5"/>
+              <path d="M16 4.5h2.5a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2H8"/>
+            </svg>
+            لصق
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="pills">
+      <span class="pill pill-off">يوتيوب</span>
+      <span class="pill">تيك توك</span>
+      <span class="pill">إنستغرام</span>
+      <span class="pill">إكس</span>
+      <span class="pill">فيسبوك</span>
+      <span class="pill">رابط مباشر</span>
+    </div>
 
     <p class="notice" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -39,7 +64,7 @@
     <p id="status" class="status" role="status"></p>
     <p id="error" class="error" role="alert" hidden></p>
 
-    <section id="result" hidden>
+    <section id="result" class="result-card" hidden>
       <div class="meta">
         <img id="thumb" alt="" hidden>
         <div>
@@ -51,50 +76,19 @@
       <div id="formats" class="formats"></div>
     </section>
 
-    <h3 class="platforms-title">المنصات المدعومة</h3>
-    <div class="platforms">
-      <div class="tile tile-off" title="غير مدعوم حاليًا">
-        <span class="tile-icon t-red">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </span>
-        <span>يوتيوب</span>
-      </div>
-      <div class="tile">
-        <span class="tile-icon t-cyan">
+    <section id="history-section" hidden>
+      <div class="history-head">
+        <h3>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
-        </span>
-        <span>تيك توك</span>
-      </div>
-      <div class="tile">
-        <span class="tile-icon t-pink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12l2-4.5M12 7.5V12l3 2"/>
           </svg>
-        </span>
-        <span>إنستغرام</span>
+          سجل التحميلات
+        </h3>
+        <button id="clear-history" type="button" class="clear-btn">مسح السجل</button>
       </div>
-      <div class="tile">
-        <span class="tile-icon t-violet">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-               stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg>
-        </span>
-        <span>إكس</span>
-      </div>
-      <div class="tile">
-        <span class="tile-icon t-blue">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 21v-7h2.6l.4-3h-3V9.1c0-.9.3-1.5 1.6-1.5h1.5V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9V11H9v3h2.5v7z"/></svg>
-        </span>
-        <span>فيسبوك</span>
-      </div>
-      <div class="tile">
-        <span class="tile-icon t-green">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
-        </span>
-        <span>رابط مباشر</span>
-      </div>
-    </div>
+      <div id="history" class="history"></div>
+    </section>
 
     <footer>
       <p>يعمل مع المقاطع العامة فقط؛ المحتوى الخاص أو المحمي بتسجيل الدخول أو
